@@ -1,1 +1,33 @@
+name: JurnalScope Scheduled Scraper
 
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run one scraping cycle
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          MAX_RESULTS_PER_SOURCE: "100"
+          USER_AGENT: "JurnalScope/1.0 (academic metadata collection)"
+        run: python run_scraper.py
