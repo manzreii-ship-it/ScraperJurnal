@@ -1,4 +1,13 @@
 import os
+import sys
+from pathlib import Path
+
+# Streamlit Cloud may start the app with dashboard/ as its working directory.
+# Add the repository root so imports such as `backend.database` resolve.
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 from datetime import datetime, timezone, date
 from urllib.parse import quote_plus
 
