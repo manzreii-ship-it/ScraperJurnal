@@ -1,1 +1,16 @@
-
+sources:
+  - id: crossref
+    type: crossref
+    enabled: true
+    query: "Indonesia journal"
+  - id: openalex
+    type: openalex
+    enabled: true
+    query: "Indonesia"
+  # Contoh target OJS — ganti dengan endpoint OAI-PMH resmi milik jurnal:
+  # - id: contoh_ojs
+  #   type: oai_pmh
+  #   enabled: false
+  #   base_url: "https://journal.example.ac.id/index.php/journal/oai"
+  #   metadata_prefix: "oai_dc"
+  #   set: ""
